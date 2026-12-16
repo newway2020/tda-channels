@@ -1,7 +1,7 @@
 # TDA channel check
 
 Once a day, from GitHub's servers, this checks every server named in the free TV channel lists that TDA offers
-(iptv-org, Free-TV, and the Pluto TV, Samsung TV Plus and Plex lists published by i.mjh.nz). Each server is greeted
+(iptv-org, Free-TV, and the Pluto TV, Samsung TV Plus and Plex lists rebuilt daily by BuddyChewChew/app-m3u-generator, since i.mjh.nz took its own down). Each server is greeted
 once over a secure connection; nothing is downloaded from it.
 
 A server whose certificate is broken (expired, revoked, made for another name, or signed by itself), or whose name no

@@ -13,9 +13,9 @@ import fs from 'node:fs';
 const LISTS = [
   'https://iptv-org.github.io/iptv/index.m3u',
   'https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8',
-  'https://i.mjh.nz/PlutoTV/all.m3u8',
-  'https://i.mjh.nz/SamsungTVPlus/all.m3u8',
-  'https://i.mjh.nz/Plex/all.m3u8',
+  'https://raw.githubusercontent.com/BuddyChewChew/app-m3u-generator/main/playlists/plutotv_all.m3u',
+  'https://raw.githubusercontent.com/BuddyChewChew/app-m3u-generator/main/playlists/samsungtvplus_all.m3u',
+  'https://raw.githubusercontent.com/BuddyChewChew/app-m3u-generator/main/playlists/plex_all.m3u',
   'https://raw.githubusercontent.com/Izanami1618/AdultChannels/main/%2B18%20Channels',
   'https://raw.githubusercontent.com/playem69/iptv/main/playlist.m3u',
 ];
