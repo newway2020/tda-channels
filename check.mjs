@@ -67,9 +67,14 @@ async function main() {
       if (!(await exists(h.host))) { verdict.set(h, { v: 'g', why: 'name does not exist' }); continue; }
       verdict.set(h, h.https ? await greet(h.host, h.port) : { v: 'ok' }); }
   }));
+  // a server that gave no clear answer is greeted once more, slowly
+  const unsure = [...verdict].filter(([h, r]) => r.v === '?' && h.https).map(([h]) => h); let j = 0;
+  await Promise.all(Array.from({ length: 16 }, async () => { while (j < unsure.length) { const h = unsure[j++]; const r = await greet(h.host, h.port); if (r.v !== '?') verdict.set(h, r); } }));
+  console.log('greeted again', unsure.length, 'unsure servers');
   // a whole site is marked only when it has two or more servers and every one of them has a broken certificate
   const bySite = new Map();
-  for (const [h, r] of verdict) { if (!h.https) continue; const s = siteOf(h.host); const x = bySite.get(s) || { n: 0, bad: 0 }; x.n++; if (r.v === 'c') x.bad++; bySite.set(s, x); }
+  for (const [h, r] of verdict) { if (!h.https) continue; const s = siteOf(h.host); const x = bySite.get(s) || { n: 0, bad: 0, ok: 0, unsure: 0 }; x.n++; if (r.v === 'c') x.bad++; if (r.v === 'ok') x.ok++; if (r.v === '?') x.unsure++; bySite.set(s, x); }
+  for (const [s, x] of bySite) if (x.bad && x.bad < x.n) console.log('mixed site', s, JSON.stringify(x));
   const out = { v: 1, at: new Date().toISOString(), servers: all.length, hosts: {}, sites: {} };
   const count = { ok: 0, c: 0, g: 0, '?': 0 };
   for (const [h, r] of verdict) { count[r.v]++; if (r.v === 'c' || r.v === 'g') out.hosts[fp(h.host)] = r.v; }
